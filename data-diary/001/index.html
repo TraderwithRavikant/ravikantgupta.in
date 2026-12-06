@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data Diary #001: How often does NIFTY's opening gap fill by the close? · Ravikant Gupta</title>
+<title>How often does NIFTY's opening gap fill by the close? · Ravikant Gupta</title>
 <meta name="description" content="Small gaps usually close. Big gaps usually don&#x27;t.">
 <link rel="canonical" href="https://ravikantgupta.in/data-diary/001/">
 <meta property="og:site_name" content="Ravikant Gupta">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Data Diary #001: How often does NIFTY&#x27;s opening gap fill by the close?">
+<meta property="og:title" content="How often does NIFTY&#x27;s opening gap fill by the close?">
 <meta property="og:description" content="Small gaps usually close. Big gaps usually don&#x27;t.">
 <meta property="og:url" content="https://ravikantgupta.in/data-diary/001/">
 <meta property="og:image" content="https://ravikantgupta.in/img/og/data-diary-001.png">
@@ -16,77 +16,195 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@ravikant_market">
-<meta name="twitter:creator" content="@ravikant_market">
-<meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151410" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0D1117">
 <link rel="icon" href="../../icon-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="../../icon-512.png">
 <link rel="alternate" type="application/rss+xml" title="Ravikant Gupta" href="../../feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Caveat:wght@500;600;700&family=Allison&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../assets/site.css?v=fc3e55da">
-<script>(function(d){try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);}catch(e){}if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js');setTimeout(function(){if(!window.__siteReady)d.classList.remove('js');},4000);}})(document.documentElement);</script>
+<script>try{if(localStorage.getItem('rg-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}document.documentElement.classList.add('js');</script>
+<link rel="preload" href="../../fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../fonts/newsreader-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/tokens.css?v=84f5ad91">
+<link rel="stylesheet" href="../../assets/site.css?v=84f5ad91">
+<link rel="stylesheet" href="../../assets/cover.css?v=84f5ad91">
+<link rel="stylesheet" href="../../assets/diary-entry.css?v=84f5ad91">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How often does NIFTY's opening gap fill by the close?", "description": "Small gaps usually close. Big gaps usually don't.", "datePublished": "2026-10-23", "url": "https://ravikantgupta.in/data-diary/001/", "author": {"@type": "Person", "name": "Ravikant Gupta", "url": "https://ravikantgupta.in/"}}</script>
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
-<header class="site"><div class="wrap">
-  <div class="bar">
-    <a class="wordmark" href="../../" aria-label="Ravikant Gupta, home"><span class="n" aria-hidden="true">Ravikant Gupta</span><span class="s" aria-hidden="true">Systematic trader</span></a>
-    <nav class="main" aria-label="Main"><ul><li><a href="../../lab/">Lab</a></li><li><a href="../../data-diary/" aria-current="page">Data Diary</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../shelf/">Shelf</a></li><li><a href="../../about/">About</a></li><li><a href="../../follow/">Follow</a></li></ul></nav>
-    <div class="tools">
-      <button class="ib" id="theme" type="button" aria-label="Switch between light and dark" title="Light / dark">
-        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-      <button class="ib menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16"/></svg></button>
-    </div>
+
+<header class="site-head"><div class="wrap bar">
+  <div class="brand"><a class="wordmark vt-name" href="../../">Ravikant Gupta</a><span class="head-tag">Markets in daylight.</span></div>
+  <nav aria-label="Main"><ul><li><a href="../../data-diary/" aria-current="page">Data Diary</a></li><li><a href="../../lab/">Lab</a></li><li><a href="../../notes/">Notes</a></li><li><a href="../../shelf/">Shelf</a></li><li><a href="../../about/">About</a></li></ul></nav>
+  <div class="head-tools">
+    <button class="theme-btn" id="theme" type="button">Light</button>
+    <details class="menu"><summary>Menu</summary><ul><li><a href="../../">Home</a></li><li><a href="../../data-diary/" aria-current="page">Data Diary</a></li><li><a href="../../lab/">Lab</a></li><li><a href="../../notes/">Notes</a></li><li><a href="../../shelf/">Shelf</a></li><li><a href="../../about/">About</a></li></ul></details>
   </div>
-  <nav class="drawer" id="drawer" aria-label="Mobile"><ul><li><a href="../../">Home</a></li><li><a href="../../lab/">Lab</a></li><li><a href="../../data-diary/" aria-current="page">Data Diary</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../shelf/">Shelf</a></li><li><a href="../../about/">About</a></li><li><a href="../../follow/">Follow</a></li></ul></nav>
 </div></header>
 <main id="main">
-<div class="wrap narrow entry-wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Data Diary</a> / #001</nav>
-  <article class="page entry dd-entry">
-    <span class="label">Data Diary #001 · 23 Oct 2026</span>
-    <h1>How often does NIFTY's opening gap fill by the close?</h1>
-    <p class="finding">Small gaps usually close. Big gaps usually don't.</p>
-    <p class="meta">Data: my one-minute NIFTY futures data, near-month contract, 3 Aug 2018 to 25 Aug 2026</p>
-    <div class="prose"><p>Across 1,980 sessions since August 2018, NIFTY traded back to the previous day's close on 64% of them. But that average hides almost everything. Gaps under 0.25% filled 82% of the time. Gaps of 1% or more filled only 19% of the time.</p>
-<figure class="chart" aria-label="Gaps under 0.25%: 82% filled, 1,064 days. 0.25% to 0.5%: 55%, 496 days. 0.5% to 1%: 35%, 291 days. 1% or more: 19%, 129 days. All gaps: 64% of 1,980 days."><p class="chart-title">Share of opening gaps that filled by the close, by size of the gap</p><div class="bars" data-anim><div class="brow"><span class="bl">Under 0.25%</span><span class="bt"><span class="bf" style="--w:81.90%"></span><span class="bv">82% <small>of 1,064 days</small></span></span></div><div class="brow"><span class="bl">0.25% – 0.5%</span><span class="bt"><span class="bf" style="--w:55.20%"></span><span class="bv">55% <small>of 496 days</small></span></span></div><div class="brow"><span class="bl">0.5% – 1%</span><span class="bt"><span class="bf" style="--w:34.70%"></span><span class="bv">35% <small>of 291 days</small></span></span></div><div class="brow"><span class="bl">1% or more</span><span class="bt"><span class="bf" style="--w:19.40%"></span><span class="bv">19% <small>of 129 days</small></span></span></div><span class="avgline" style="--x:0.6420" aria-hidden="true"><span>all gaps: 64%</span></span></div><figcaption>NIFTY near-month futures, 1-minute bars, 3 Aug 2018 to 25 Aug 2026.</figcaption></figure>
-<div class="stats"><div><b>1,980</b><span>sessions with a gap</span></div><div><b>64%</b><span>filled by the close</span></div><div><b>09:22</b><span>typical fill time</span></div><div><b>73%</b><span>of fills done by 10:15</span></div></div>
-<h2 id="up-or-down-almost-the-same">Up or down, almost the same</h2>
-<p>Gap-ups and gap-downs behaved almost the same: 65% and 63% filled. The one difference was in the biggest gaps. Gap-downs of 1% or more filled 15% of the time and gap-ups 26%, but those are small groups (75 and 54 days), so I wouldn't lean on that gap.</p>
-<h2 id="when-the-fill-happens">When the fill happens</h2>
-<p>When a gap did fill, it usually filled early.</p>
-<ul><li>Half of all fills had happened by 09:22.</li><li>38% happened in the very first minute. 93% of those were gaps under 0.25%.</li><li>73% had happened by 10:15. Only 6% came after 14:00.</li><li>For gaps of 1% or more, the typical fill came much later, at 11:17.</li></ul>
-<h2 id="what-it-means-for-a-trader">What it means for a trader</h2>
-<p>"Gaps always fill" is half true. It is mostly true for small gaps and mostly false for big ones.</p>
-<p>So if a plan depends on a gap filling, the size of the gap is the first thing to check, before the trade and not after. And most of the fills that do happen come in the first hour.</p>
-<p>This is a description of how the market behaved. It is not a signal and not a strategy. I haven't tested whether trading it would make money after costs. That is a different question.</p>
-<h2 id="also-in-the-data">Also in the data</h2>
-<ul><li><strong>Year to year, the rate moved between 52% and 75%.</strong> Years with bigger gaps tended to fill less. In 2020 the typical gap was 0.40%; in 2025 it was 0.16%. But size doesn't explain all of the movement, so one year's number is not a rule.</li><li><strong>Monday gaps filled less often.</strong> These are the gaps that come after a weekend. For gaps of 0.25% or more, Mondays filled 36% of the time, against 40% to 55% on other days. This deserves its own entry before I say more.</li><li><strong>The largest gaps all came in March and April 2020.</strong> The biggest was −10.2% on 23 March 2020, and it didn't fill.</li></ul>
-<h2 id="method">Method</h2>
-<ul><li><strong>Data.</strong> My own one-minute NIFTY futures data. There is no spot data in the dataset, so the near-month monthly future stands in for the index.</li><li><strong>Previous close.</strong> The last trade of the same futures contract in the previous session. Using the same contract matters on the day after expiry: comparing the new month's open with the old month's close would create a fake gap from the difference in their premiums.</li><li><strong>Open.</strong> The first trade of the 09:15 one-minute bar.</li><li><strong>Filled.</strong> For a gap up, price traded down to the previous close at any minute before the close. For a gap down, it traded up to it.</li><li><strong>Sample.</strong> 1,983 regular sessions from 3 Aug 2018 to 25 Aug 2026. Three opened exactly flat, which leaves 1,980 gaps.</li><li><strong>Left out (13 days).</strong> The first day of the data, which has no previous close; eight Diwali Muhurat sessions; the NSE outage day (24 Feb 2021); two short special Saturday sessions (2 Mar and 18 May 2024); and 6 Jan 2020, where the data starts at 09:27. Each one is listed with its reason in the downloadable numbers.</li><li><strong>Checks.</strong> Seven days were recomputed straight from the raw files, including 13 March 2020 and 3 June 2024. All matched. On every roll day, the previous close came from a 15:29 trade, so none used a stale price.</li></ul>
-<h2 id="limitations">Limitations</h2>
-<ul><li><strong>Futures, not the index.</strong> Futures carry a premium and trade on their own. The NIFTY index itself may behave a little differently.</li><li><strong>The last trade, not the official close.</strong> NSE's official close is an average of the last half hour. I use the last trade at 15:29 so that every day is measured the same way.</li><li><strong>One index, one period.</strong> August 2018 to August 2026, including the 2020 crash. The past is not a promise about the future.</li><li><strong>"Filled" only means touched.</strong> It says nothing about what price did next, or whether anyone made money from it.</li><li><strong>Extra bars in recent files.</strong> From August 2026 the data has extra bars between 15:30 and 15:39, which I ignored. Keeping them changes 16 days and moves the overall rate from 64.2% to 64.1%.</li></ul></div>
-    <div class="entry-foot"><a class="btn small" href="../../data/data-diary-001.json" download>Download the numbers (JSON)</a><span class="muted small">Education only. A description of past market behaviour, not a signal.</span></div>
-  </article>
-  <nav class="entry-nav" aria-label="More entries"><span></span><span></span></nav>
-</div>
-</main>
-<footer class="site"><div class="wrap">
-  <div class="foot-grid">
-    <div><div class="foot-sig" aria-hidden="true"><span>Ravikant Gupta</span></div><p class="muted" style="margin:10px 0 0">The working trader's view. Rules first.</p></div>
-    <nav aria-label="Footer"><ul><li><a href="../../">Home</a></li><li><a href="../../lab/">Lab</a></li><li><a href="../../data-diary/">Data Diary</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../shelf/">Shelf</a></li><li><a href="../../about/">About</a></li><li><a href="../../about/#how">How I work</a></li><li><a href="../../follow/">Follow</a></li><li><a href="../../disclaimer/">Disclaimer</a></li></ul></nav>
-    <div>
-      <p class="disc">Education and personal analysis only. Not investment advice.</p>
-      <p class="muted small">Nothing here is a tip, a call or a recommendation to buy or sell anything. <a href="../../disclaimer/">Read the full disclaimer</a>.</p>
+<div class="wrap"><article class="entry">
+  <header class="entry-head">
+    <figure class="cover" role="img" aria-label="Cover: Data Diary 001. How often does NIFTY&#x27;s opening gap fill by the close? 64% of 1,980 opening gaps filled by the close.">
+  <div class="cover-in">
+    <span class="cover-num" aria-hidden="true">001</span>
+    <div class="cover-grid" aria-hidden="true">
+      <div class="cover-brand"><span class="cover-mono">R</span><span class="cover-series">Data Diary <span>001</span></span></div>
+      <div class="cover-text"><p class="cover-title">How often does NIFTY&#x27;s opening gap fill by the close?</p><p class="cover-dek">Small gaps usually close. Big gaps usually don&#x27;t.</p></div>
+      <div class="cover-viz"><svg viewBox="0 0 480 300"><circle cx="240" cy="150" r="112" class="cv-ring-trk"/><circle cx="240" cy="150" r="112" pathLength="100" class="cv-ring-val" style="stroke-dasharray:64.20 100" transform="rotate(-90 240 150)"/><text x="240" y="158" text-anchor="middle" class="cv-big xl">64%</text><text x="240" y="188" text-anchor="middle" class="cv-note">of 1,980 opening gaps</text><text x="240" y="206" text-anchor="middle" class="cv-note">filled by the close</text></svg></div>
+      <div class="cover-foot"><span class="cover-word">Ravikant Gupta</span><span class="cover-src">NIFTY near-month futures, August 2018 to August 2026. 1,980 sessions with a gap.</span></div>
     </div>
   </div>
-  <div class="legal"><span>© 2026 Ravikant Gupta</span><span>Charts marked "concept sketch" explain an idea and use no market data</span></div>
+</figure>
+    <p class="eyebrow"><a href="../../data-diary/">Data Diary</a>, entry 001, published 23 October 2026</p>
+    <h1 id="q" class="kinetic">How often does NIFTY's opening gap fill by the close?</h1>
+    <p class="dek">Small gaps usually close. Big gaps usually don't.</p>
+  </header>
+
+  <section class="viz" aria-labelledby="v1">
+    <div class="viz-art panel"><div class="donuts"><figure class="dn" style="--i:0">
+  <svg viewBox="0 0 220 220" role="img" aria-label="Under 0.25%: 82% of 1,064 days filled. These were 54% of all gaps.">
+    <circle cx="110" cy="110" r="82" class="dn-track"/>
+    <circle cx="110" cy="110" r="82" class="dn-val sweep" pathLength="100" style="--v:81.9" transform="rotate(-90 110 110)"/>
+    <text x="110" y="118" text-anchor="middle" class="dn-big">82%</text>
+    <text x="110" y="146" text-anchor="middle" class="dn-small">filled</text>
+  </svg>
+  <figcaption><b>Under 0.25%</b><span>1,064 days</span><span>54% of all gaps</span></figcaption>
+</figure>
+<figure class="dn" style="--i:1">
+  <svg viewBox="0 0 220 220" role="img" aria-label="0.25% – 0.5%: 55% of 496 days filled. These were 25% of all gaps.">
+    <circle cx="110" cy="110" r="82" class="dn-track"/>
+    <circle cx="110" cy="110" r="82" class="dn-val sweep" pathLength="100" style="--v:55.2" transform="rotate(-90 110 110)"/>
+    <text x="110" y="118" text-anchor="middle" class="dn-big">55%</text>
+    <text x="110" y="146" text-anchor="middle" class="dn-small">filled</text>
+  </svg>
+  <figcaption><b>0.25% – 0.5%</b><span>496 days</span><span>25% of all gaps</span></figcaption>
+</figure>
+<figure class="dn" style="--i:2">
+  <svg viewBox="0 0 220 220" role="img" aria-label="0.5% – 1%: 35% of 291 days filled. These were 15% of all gaps.">
+    <circle cx="110" cy="110" r="82" class="dn-track"/>
+    <circle cx="110" cy="110" r="82" class="dn-val sweep" pathLength="100" style="--v:34.7" transform="rotate(-90 110 110)"/>
+    <text x="110" y="118" text-anchor="middle" class="dn-big">35%</text>
+    <text x="110" y="146" text-anchor="middle" class="dn-small">filled</text>
+  </svg>
+  <figcaption><b>0.5% – 1%</b><span>291 days</span><span>15% of all gaps</span></figcaption>
+</figure>
+<figure class="dn" style="--i:3">
+  <svg viewBox="0 0 220 220" role="img" aria-label="1% or more: 19% of 129 days filled. These were 7% of all gaps.">
+    <circle cx="110" cy="110" r="82" class="dn-track"/>
+    <circle cx="110" cy="110" r="82" class="dn-val sweep" pathLength="100" style="--v:19.4" transform="rotate(-90 110 110)"/>
+    <text x="110" y="118" text-anchor="middle" class="dn-big">19%</text>
+    <text x="110" y="146" text-anchor="middle" class="dn-small">filled</text>
+  </svg>
+  <figcaption><b>1% or more</b><span>129 days</span><span>7% of all gaps</span></figcaption>
+</figure></div></div>
+    <div class="viz-text"><h2 id="v1">How often each size of gap filled</h2>
+      <p class="say">Gaps under 0.25% filled 82% of the time. Gaps of 1% or more filled only 19% of the time.</p>
+      <p>Most gaps are small: 1,064 of the 1,980 were under 0.25%, and only 129 opened 1% or more away. All gaps together filled 64% of the time, an average that hides almost everything.</p>
+      <p class="small muted">Each ring is one size of gap. The coloured part is the days it filled; underneath, how many days that size covers.</p></div>
+  </section>
+
+  <section class="viz flip" aria-labelledby="v3">
+    <div class="viz-art panel stack">
+      <p class="mini-h">Time of day</p>
+      <div class="scroll" tabindex="0" aria-label="Chart; scroll sideways on small screens"><svg viewBox="0 0 680 260" role="img" aria-label="Share of fills that had happened by each time: 38% in the first minute, half by 09:22, 56% by 09:30, 73% by 10:15; 6% after 14:00. For gaps of 1% or more the typical fill came at 11:17. The first hour is drawn wider than the rest of the day."><rect x="568.6" y="44" width="71.4" height="170" class="shade"/><text x="604.3" y="66" text-anchor="middle" class="lb-sub">6% of fills</text><text x="604.3" y="84" text-anchor="middle" class="lb-sub">after 14:00</text><line x1="76" x2="640" y1="171.5" y2="171.5" class="grid"/><text x="68" y="175.5" text-anchor="end" class="ax">25%</text><line x1="76" x2="640" y1="129.0" y2="129.0" class="grid"/><text x="68" y="133.0" text-anchor="end" class="ax">50%</text><line x1="76" x2="640" y1="86.5" y2="86.5" class="grid"/><text x="68" y="90.5" text-anchor="end" class="ax">75%</text><line x1="76" x2="640" y1="44.0" y2="44.0" class="grid"/><text x="68" y="48.0" text-anchor="end" class="ax">100%</text><line x1="76.0" x2="76.0" y1="214" y2="220" class="axis"/><text x="76.0" y="238" text-anchor="middle" class="ax">09:15</text><line x1="154.5" x2="154.5" y1="214" y2="220" class="axis"/><text x="154.5" y="238" text-anchor="middle" class="ax">09:30</text><line x1="233.0" x2="233.0" y1="214" y2="220" class="axis"/><text x="233.0" y="238" text-anchor="middle" class="ax">09:45</text><line x1="311.5" x2="311.5" y1="214" y2="220" class="axis"/><text x="311.5" y="238" text-anchor="middle" class="ax">10:00</text><line x1="390.0" x2="390.0" y1="214" y2="220" class="axis"/><text x="390.0" y="238" text-anchor="middle" class="ax">10:15</text><line x1="473.3" x2="473.3" y1="214" y2="220" class="axis"/><text x="473.3" y="238" text-anchor="middle" class="ax">12:00</text><line x1="521.0" x2="521.0" y1="214" y2="220" class="axis"/><text x="521.0" y="238" text-anchor="middle" class="ax">13:00</text><line x1="568.6" x2="568.6" y1="214" y2="220" class="axis"/><text x="568.6" y="238" text-anchor="middle" class="ax">14:00</text><line x1="640.0" x2="640.0" y1="214" y2="220" class="axis"/><text x="640.0" y="238" text-anchor="middle" class="ax">15:30</text><line x1="76" x2="640" y1="214" y2="214" class="axis"/><path d="M400 217 l4 -6 l4 6 l4 -6" class="axis brk"/><g class="pop" style="--d:0.00s"><line x1="76.0" x2="76.0" y1="214" y2="149.9" class="stem"/><circle cx="76.0" cy="149.9" r="7" class="dot"/><text x="64.0" y="154.9" text-anchor="end" class="lb">38%</text></g><g class="pop" style="--d:0.12s"><line x1="112.6" x2="112.6" y1="214" y2="129.0" class="stem"/><circle cx="112.6" cy="129.0" r="7" class="dot"/><text x="112.6" y="115.0" text-anchor="middle" class="lb">50%</text></g><g class="pop" style="--d:0.24s"><line x1="154.5" x2="154.5" y1="214" y2="119.6" class="stem"/><circle cx="154.5" cy="119.6" r="7" class="dot"/><text x="154.5" y="105.6" text-anchor="middle" class="lb">56%</text></g><g class="pop" style="--d:0.36s"><line x1="390.0" x2="390.0" y1="214" y2="90.1" class="stem"/><circle cx="390.0" cy="90.1" r="7" class="dot"/><text x="390.0" y="76.1" text-anchor="middle" class="lb">73%</text></g><line x1="439.2" x2="439.2" y1="44" y2="214" class="mark"/><text x="447.2" y="114" class="lb-sub">11:17: typical fill</text><text x="447.2" y="132" class="lb-sub">when the gap is 1% or more</text><line x1="76" x2="76" y1="34" y2="214" class="hand"/></svg></div>
+      <p class="mini-h">Day of week, gaps of 0.25% or more</p>
+      <div class="scroll" tabindex="0" aria-label="Chart; scroll sideways on small screens"><svg viewBox="0 0 520 260" role="img" aria-label="Fill rate of gaps of 0.25% or more by weekday: Monday 36%, Tuesday 47%, Wednesday 55%, Thursday 44%, Friday 40%."><line x1="205.0" x2="205.0" y1="14" y2="248" class="grid"/><text x="205.0" y="10" text-anchor="middle" class="ax">25%</text><line x1="290.0" x2="290.0" y1="14" y2="248" class="grid"/><text x="290.0" y="10" text-anchor="middle" class="ax">50%</text><line x1="375.0" x2="375.0" y1="14" y2="248" class="grid"/><text x="375.0" y="10" text-anchor="middle" class="ax">75%</text><line x1="460.0" x2="460.0" y1="14" y2="248" class="grid"/><text x="460.0" y="10" text-anchor="middle" class="ax">100%</text><text x="0" y="45" class="lb b">Monday</text><rect x="120" y="26" width="340" height="26" rx="3" class="trk"/><rect x="120" y="26" width="120.7" height="26" rx="3" class="bar-key grow-r" style="--d:0.00s"/><text x="520" y="45" text-anchor="end" class="lb b">36%</text><text x="128" y="68" class="lb-sub">214 days</text><text x="0" y="91" class="lb">Tuesday</text><rect x="120" y="72" width="340" height="26" rx="3" class="trk"/><rect x="120" y="72" width="158.4" height="26" rx="3" class="bar-n grow-r" style="--d:0.06s"/><text x="520" y="91" text-anchor="end" class="lb">47%</text><text x="128" y="114" class="lb-sub">176 days</text><text x="0" y="137" class="lb">Wednesday</text><rect x="120" y="118" width="340" height="26" rx="3" class="trk"/><rect x="120" y="118" width="185.6" height="26" rx="3" class="bar-n grow-r" style="--d:0.12s"/><text x="520" y="137" text-anchor="end" class="lb">55%</text><text x="128" y="160" class="lb-sub">163 days</text><text x="0" y="183" class="lb">Thursday</text><rect x="120" y="164" width="340" height="26" rx="3" class="trk"/><rect x="120" y="164" width="148.2" height="26" rx="3" class="bar-n grow-r" style="--d:0.18s"/><text x="520" y="183" text-anchor="end" class="lb">44%</text><text x="128" y="206" class="lb-sub">181 days</text><text x="0" y="229" class="lb">Friday</text><rect x="120" y="210" width="340" height="26" rx="3" class="trk"/><rect x="120" y="210" width="136.0" height="26" rx="3" class="bar-n grow-r" style="--d:0.24s"/><text x="520" y="229" text-anchor="end" class="lb">40%</text><text x="128" y="252" class="lb-sub">180 days</text></svg></div>
+    </div>
+    <div class="viz-text"><h2 id="v3">When: time of day and day of week</h2>
+      <p class="say">When a gap did fill, it usually filled early.</p>
+      <p>38% happened in the very first minute, and 93% of those were gaps under 0.25%. 73% had happened by 10:15; only 6% came after 14:00. For gaps of 1% or more, the typical fill came much later, at 11:17.</p>
+      <p>Mondays filled less often. For gaps of 0.25% or more, Mondays filled 36% of the time, against 40% to 55% on other days. These are the gaps that come after a weekend, and they deserve their own entry before I say more.</p>
+      <p class="small muted">The first hour is drawn wider than the rest of the day.</p></div>
+  </section>
+
+  <section class="viz" aria-labelledby="v4">
+    <div class="viz-art panel scroll" tabindex="0" aria-label="Chart; scroll sideways on small screens"><svg viewBox="0 0 640 240" role="img" aria-label="Fill rate, gap down against gap up. All gaps: 63% of 890 days against 65% of 1,090 days. Gaps of 1% or more: 15% of 75 against 26% of 54, small samples."><text x="308" y="22" text-anchor="end" class="lb dn-c">Gap down</text><text x="332" y="22" class="lb up-c">Gap up</text><text x="320" y="48" text-anchor="middle" class="lb-sub">All gaps</text><rect x="166.6" y="56" width="151.4" height="30" rx="3" class="bar-down grow-l"/><rect x="322" y="56" width="156.0" height="30" rx="3" class="bar-up grow-r"/><text x="158.6" y="77" text-anchor="end" class="lb">63%</text><text x="486.0" y="77" class="lb">65%</text><text x="312" y="106" text-anchor="end" class="lb-sub">890 days</text><text x="328" y="106" class="lb-sub">1,090 days</text><text x="320" y="144" text-anchor="middle" class="lb-sub">Gaps of 1% or more (small samples)</text><rect x="282.7" y="152" width="35.3" height="30" rx="3" class="bar-down grow-l thin"/><rect x="322" y="152" width="62.2" height="30" rx="3" class="bar-up grow-r thin"/><text x="274.7" y="173" text-anchor="end" class="lb">15%</text><text x="392.2" y="173" class="lb">26%</text><text x="312" y="202" text-anchor="end" class="lb-sub">75 days</text><text x="328" y="202" class="lb-sub">54 days</text><line x1="320" x2="320" y1="52" y2="236" class="axis"/></svg></div>
+    <div class="viz-text"><h2 id="v4">Up or down, almost the same</h2>
+      <p class="say">Gap-ups and gap-downs behaved almost the same: 65% and 63% filled.</p>
+      <p>The one difference was in the biggest gaps: gap-downs of 1% or more filled 15% of the time and gap-ups 26%. <span class="flag">Small groups: 75 and 54 days</span>, so I wouldn't lean on it.</p></div>
+  </section>
+
+  <section class="viz flip" aria-labelledby="v5">
+    <div class="viz-art panel scroll" tabindex="0" aria-label="Chart; scroll sideways on small screens"><svg viewBox="0 0 640 270" role="img" aria-label="Fill rate by year: 2018 58%, 2019 75%, 2020 62%, 2021 66%, 2022 60%, 2023 64%, 2024 72%, 2025 62%, 2026 52%. Typical gap in 2020 0.40%, in 2025 0.16%. 2018 and 2026 are part years."><line x1="40" x2="630" y1="193.5" y2="193.5" class="grid"/><text x="32" y="197.5" text-anchor="end" class="ax">25%</text><line x1="40" x2="630" y1="151.0" y2="151.0" class="grid"/><text x="32" y="155.0" text-anchor="end" class="ax">50%</text><line x1="40" x2="630" y1="108.5" y2="108.5" class="grid"/><text x="32" y="112.5" text-anchor="end" class="ax">75%</text><line x1="40" x2="630" y1="66.0" y2="66.0" class="grid"/><text x="32" y="70.0" text-anchor="end" class="ax">100%</text><rect x="50.0" y="137.9" width="46" height="98.1" rx="3" class="col grow-u part" style="--d:0.00s"/><text x="73.0" y="129.9" text-anchor="middle" class="lb">58%</text><text x="73.0" y="258" text-anchor="middle" class="ax">2018*</text><rect x="114.4" y="109.2" width="46" height="126.8" rx="3" class="col grow-u" style="--d:0.05s"/><text x="137.4" y="101.2" text-anchor="middle" class="lb">75%</text><text x="137.4" y="258" text-anchor="middle" class="ax">2019</text><rect x="178.9" y="129.9" width="46" height="106.1" rx="3" class="col grow-u hi" style="--d:0.10s"/><text x="201.9" y="121.9" text-anchor="middle" class="lb">62%</text><text x="201.9" y="258" text-anchor="middle" class="ax">2020</text><text x="201.9" y="83.9" text-anchor="middle" class="lb-sub acc">typical gap</text><text x="201.9" y="101.9" text-anchor="middle" class="lb acc">0.40%</text><rect x="243.3" y="124.0" width="46" height="112.0" rx="3" class="col grow-u" style="--d:0.15s"/><text x="266.3" y="116.0" text-anchor="middle" class="lb">66%</text><text x="266.3" y="258" text-anchor="middle" class="ax">2021</text><rect x="307.8" y="134.9" width="46" height="101.1" rx="3" class="col grow-u" style="--d:0.20s"/><text x="330.8" y="126.9" text-anchor="middle" class="lb">60%</text><text x="330.8" y="258" text-anchor="middle" class="ax">2022</text><rect x="372.2" y="127.4" width="46" height="108.6" rx="3" class="col grow-u" style="--d:0.25s"/><text x="395.2" y="119.4" text-anchor="middle" class="lb">64%</text><text x="395.2" y="258" text-anchor="middle" class="ax">2023</text><rect x="436.7" y="114.5" width="46" height="121.5" rx="3" class="col grow-u" style="--d:0.30s"/><text x="459.7" y="106.5" text-anchor="middle" class="lb">72%</text><text x="459.7" y="258" text-anchor="middle" class="ax">2024</text><rect x="501.1" y="130.1" width="46" height="105.9" rx="3" class="col grow-u hi" style="--d:0.35s"/><text x="524.1" y="122.1" text-anchor="middle" class="lb">62%</text><text x="524.1" y="258" text-anchor="middle" class="ax">2025</text><text x="524.1" y="84.1" text-anchor="middle" class="lb-sub acc">typical gap</text><text x="524.1" y="102.1" text-anchor="middle" class="lb acc">0.16%</text><rect x="565.6" y="148.3" width="46" height="87.7" rx="3" class="col grow-u part" style="--d:0.40s"/><text x="588.6" y="140.3" text-anchor="middle" class="lb">52%</text><text x="588.6" y="258" text-anchor="middle" class="ax">2026*</text><line x1="40" x2="630" y1="236" y2="236" class="axis"/></svg></div>
+    <div class="viz-text"><h2 id="v5">Year to year</h2>
+      <p class="say">The rate moved between 52% and 75%.</p>
+      <p>Years with bigger gaps tended to fill less: in 2020 the typical gap was 0.40%, in 2025 it was 0.16%. But size doesn't explain all of it, so one year's number is not a rule.</p>
+      <p class="small muted">* 2018 and 2026 are part years.</p></div>
+  </section>
+
+  <section class="viz" aria-labelledby="v7">
+    <div class="viz-art panel scroll" tabindex="0" aria-label="Chart; scroll sideways on small screens"><svg viewBox="0 0 640 280" role="img" aria-label="The ten largest opening gaps by size, plotted by date: 2020-03-23 -10.15%, not filled; 2020-03-13 -6.68%, filled; 2020-03-12 -4.91%, not filled; 2020-03-16 -4.65%, not filled; 2020-04-07 +4.22%, not filled; 2020-05-04 -4.06%, not filled; 2026-02-03 +4.02%, not filled; 2020-03-24 +3.97%, filled; 2020-03-19 -3.87%, filled; 2024-06-03 +3.51%, not filled."><rect x="166.4" y="30" width="11.7" height="220" class="shade"/><text x="186.0" y="68.5" class="lb-sub">March and April 2020</text><line x1="56" x2="620" y1="30.0" y2="30.0" class="grid"/><text x="48" y="34.0" text-anchor="end" class="ax">+5%</text><line x1="56" x2="620" y1="98.8" y2="98.8" class="axis"/><text x="48" y="102.8" text-anchor="end" class="ax">0%</text><line x1="56" x2="620" y1="167.5" y2="167.5" class="grid"/><text x="48" y="171.5" text-anchor="end" class="ax">−5%</text><line x1="56" x2="620" y1="236.2" y2="236.2" class="grid"/><text x="48" y="240.2" text-anchor="end" class="ax">−10%</text><text x="85.2" y="270" text-anchor="middle" class="ax">2019</text><text x="154.9" y="270" text-anchor="middle" class="ax">2020</text><text x="224.8" y="270" text-anchor="middle" class="ax">2021</text><text x="294.5" y="270" text-anchor="middle" class="ax">2022</text><text x="364.3" y="270" text-anchor="middle" class="ax">2023</text><text x="434.0" y="270" text-anchor="middle" class="ax">2024</text><text x="503.9" y="270" text-anchor="middle" class="ax">2025</text><text x="573.6" y="270" text-anchor="middle" class="ax">2026</text><circle cx="170.6" cy="238.3" r="7" class="gd down ring pop" style="--d:0.00s"/><circle cx="168.7" cy="190.6" r="7" class="gd down solid pop" style="--d:0.06s"/><circle cx="168.5" cy="166.3" r="7" class="gd down ring pop" style="--d:0.12s"/><circle cx="169.3" cy="162.6" r="7" class="gd down ring pop" style="--d:0.18s"/><circle cx="173.5" cy="40.7" r="7" class="gd up ring pop" style="--d:0.24s"/><circle cx="178.6" cy="154.6" r="7" class="gd down ring pop" style="--d:0.30s"/><circle cx="579.9" cy="43.4" r="7" class="gd up ring pop" style="--d:0.36s"/><circle cx="170.8" cy="44.1" r="7" class="gd up solid pop" style="--d:0.42s"/><circle cx="169.8" cy="152.0" r="7" class="gd down solid pop" style="--d:0.48s"/><circle cx="463.4" cy="50.4" r="7" class="gd up ring pop" style="--d:0.54s"/><text x="184.6" y="243.3" class="lb">−10.2% on 23 March 2020, not filled</text><text x="589.9" y="71.4" text-anchor="end" class="lb-sub">3 Feb 2026, +4.02%</text><text x="473.4" y="34.4" text-anchor="end" class="lb-sub">3 Jun 2024, +3.51%</text></svg>
+      <div class="legend"><span><i style="background:var(--down)"></i>gap down</span><span><i style="background:var(--up)"></i>gap up</span><span><i style="background:var(--paper);box-shadow:inset 0 0 0 2px var(--muted)"></i>hollow: didn't fill</span></div></div>
+    <div class="viz-text"><h2 id="v7">The largest gaps</h2>
+      <p class="say">The five largest gaps all came in March and April 2020.</p>
+      <p>The biggest was −10.2% on 23 March 2020, and it didn't fill. The chart shows the ten largest.</p></div>
+  </section>
+
+  <div class="landscape mini" aria-hidden="true"></div>
+
+  <div class="prose narrow">
+    <section aria-labelledby="h-means">
+      <h2 id="h-means">What it means for a trader</h2>
+      <p class="big">"Gaps always fill" is half true. It is mostly true for small gaps and mostly false for big ones.</p>
+      <p>So if a plan depends on a gap filling, the size of the gap is the first thing to check, before the trade and not after. And most of the fills that do happen come in the first hour.</p>
+    </section>
+
+    <div class="note" role="note" style="margin-top:var(--s6)"><b>Note</b><p>This is a description of how the market behaved, not a signal and not a strategy. Whether trading it would make money after costs is a different question, and I haven't tested it.</p></div>
+
+    <details>
+      <summary>Method</summary>
+      <ul>
+        <li><b>Data.</b> My own NIFTY futures data. There is no spot data in the dataset, so the near-month monthly future stands in for the index.</li>
+        <li><b>Previous close.</b> The last trade of the same futures contract in the previous session. Using the same contract matters on the day after expiry: comparing the new month's open with the old month's close would create a fake gap from the difference in their premiums.</li>
+        <li><b>Open.</b> The first trade at 09:15.</li>
+        <li><b>Filled.</b> For a gap up, price traded down to the previous close at any point before the close. For a gap down, it traded up to it.</li>
+        <li><b>Sample.</b> 1,983 regular sessions from 3 Aug 2018 to 25 Aug 2026. Three opened exactly flat, which leaves 1,980 gaps.</li>
+        <li><b>Left out (13 days).</b> The first day of the data, which has no previous close; eight Diwali Muhurat sessions; the NSE outage day (24 Feb 2021); two short special Saturday sessions (2 Mar and 18 May 2024); and 6 Jan 2020, where the data starts at 09:27. Each one is listed with its reason in the downloadable numbers.</li>
+        <li><b>Checks.</b> Seven days were recomputed straight from the raw files, including 13 March 2020 and 3 June 2024. All matched. On every roll day, the previous close came from a 15:29 trade, so none used a stale price.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Limits</summary>
+      <ul>
+        <li><b>Futures, not the index.</b> Futures carry a premium and trade on their own. The NIFTY index itself may behave a little differently.</li>
+        <li><b>The last trade, not the official close.</b> NSE's official close is an average of the last half hour. I use the last trade at 15:29 so that every day is treated the same way.</li>
+        <li><b>One index, one period.</b> August 2018 to August 2026, including the 2020 crash. The past is not a promise about the future.</li>
+        <li><b>"Filled" only means touched.</b> It says nothing about what price did next, or whether anyone made money from it.</li>
+        <li><b>Extra trades in recent files.</b> From August 2026 the data has extra trades between 15:30 and 15:39, which I ignored. Keeping them changes 16 days and moves the overall rate from 64.2% to 64.1%.</li>
+      </ul>
+    </details>
+
+    <div class="dl">
+      <a class="btn btn-secondary" href="../../data/data-diary-001.json" download>Download the numbers (JSON, 12 KB)</a>
+      <p>Every result above, the definitions, the 13 days left out with their reasons, and the spot checks.</p>
+    </div>
+
+    <div class="next">
+      <p class="k">Next in the queue</p>
+      <p class="q">What do expiry days actually look like since 2018?</p>
+      <p class="muted">Not published yet. Subscribers get it first.</p>
+    </div>
+  </div>
+
+</article>
+</div>
+<div class="wrap"><section class="band" id="subscribe" aria-labelledby="sub-h">
+  <div><h2 id="sub-h">Daylight on Markets</h2><p>One email a week: the newest Data Diary entry, Lab results as they come in, and what I'm reading. Free.</p></div>
+  <div class="cta"><p class="nl-soon">Opens with the first issue.</p></div>
+</section></div>
+</main>
+<footer class="site-foot full"><div class="wrap">
+  <div class="foot-cols">
+    <div class="foot-brand"><a class="wordmark" href="../../">Ravikant Gupta</a>
+      <p class="foot-tag">Markets in daylight.</p>
+      <p class="foot-role">Trader · Market analyst</p></div>
+    <nav aria-label="Site"><p class="k">Site</p><ul><li><a href="../../data-diary/">Data Diary</a></li><li><a href="../../lab/">Lab</a></li><li><a href="../../notes/">Notes</a></li><li><a href="../../shelf/">Shelf</a></li><li><a href="../../about/">About</a></li></ul></nav>
+    <nav aria-label="Platforms"><p class="k">Follow</p><ul class="platforms"><li><a href="https://x.com/ravikant_market" rel="me noopener"><svg class="pf-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4L4 20" stroke-width="2.2"/></svg><span>X (@ravikant_market)</span></a></li><li><a href="https://www.youtube.com/@marketswithravikant" rel="me noopener"><svg class="pf-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg><span>YouTube: Markets with Ravikant</span></a></li><li><a href="https://www.instagram.com/marketswithravikant/" rel="me noopener"><svg class="pf-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li><li><a href="https://www.facebook.com/profile.php?id=61597117628464" rel="me noopener"><svg class="pf-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 21v-7.5h2.8l.4-3.2h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V4a20 20 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.1H8.3v3.2h2.8V21" /></svg><span>Facebook</span></a></li></ul></nav>
+    <nav aria-label="More"><p class="k">More</p><ul><li><a href="#subscribe">Subscribe</a></li><li><a href="../../disclaimer/">Disclaimer and privacy</a></li></ul></nav>
+  </div>
+  <div class="foot-legal legal"><p>Education and personal analysis only. Not investment advice.</p><p>Disclosure: Everything on this site is for education and reflects my personal analysis. Nothing here is a recommendation to buy, sell or hold any security, derivative or crypto asset. Backtests and historical data describe the past and don't guarantee future results. Trading, especially in futures, options and crypto, carries a substantial risk of loss. I may hold positions in instruments I write about. Please consult a SEBI-registered adviser before making investment decisions.</p></div>
+  <p class="copy">© 2026 Ravikant Gupta</p>
 </div></footer>
-<script src="../../assets/site.js?v=fc3e55da" defer></script>
+<script src="../../assets/moves.js?v=84f5ad91" defer></script>
+<script src="../../assets/landscape.js?v=84f5ad91" defer></script>
+<script src="../../assets/site.js?v=84f5ad91" defer></script>
 </body>
 </html>
