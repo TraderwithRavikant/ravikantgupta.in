@@ -3,75 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lab: concept, then test · Ravikant Gupta</title>
-<meta name="description" content="The lab where trading ideas from classic books are written as precise rules and tested on real Indian market data, with costs included and failures published.">
+<title>Lab · Ravikant Gupta</title>
+<meta name="description" content="Trading ideas from books, other traders and my own, written as precise rules and tested on data with every cost included. Failures are published too.">
 <link rel="canonical" href="https://ravikantgupta.in/lab/">
 <meta property="og:site_name" content="Ravikant Gupta">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lab: concept, then test">
-<meta property="og:description" content="The lab where trading ideas from classic books are written as precise rules and tested on real Indian market data, with costs included and failures published.">
+<meta property="og:title" content="Lab">
+<meta property="og:description" content="Trading ideas from books, other traders and my own, written as precise rules and tested on data with every cost included. Failures are published too.">
 <meta property="og:url" content="https://ravikantgupta.in/lab/">
 <meta property="og:image" content="https://ravikantgupta.in/img/og/default.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@ravikant_market">
-<meta name="twitter:creator" content="@ravikant_market">
-<meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151410" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0D1117">
 <link rel="icon" href="../icon-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="../icon-512.png">
 <link rel="alternate" type="application/rss+xml" title="Ravikant Gupta" href="../feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Caveat:wght@500;600;700&family=Allison&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=fc3e55da">
-<script>(function(d){try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);}catch(e){}if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js');setTimeout(function(){if(!window.__siteReady)d.classList.remove('js');},4000);}})(document.documentElement);</script>
+<script>try{if(localStorage.getItem('rg-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}document.documentElement.classList.add('js');</script>
+<link rel="preload" href="../fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/newsreader-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/tokens.css?v=84f5ad91">
+<link rel="stylesheet" href="../assets/site.css?v=84f5ad91">
+<link rel="stylesheet" href="../assets/lab.css?v=84f5ad91">
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
-<header class="site"><div class="wrap">
-  <div class="bar">
-    <a class="wordmark" href="../" aria-label="Ravikant Gupta, home"><span class="n" aria-hidden="true">Ravikant Gupta</span><span class="s" aria-hidden="true">Systematic trader</span></a>
-    <nav class="main" aria-label="Main"><ul><li><a href="../lab/" aria-current="page">Lab</a></li><li><a href="../data-diary/">Data Diary</a></li><li><a href="../tools/">Tools</a></li><li><a href="../shelf/">Shelf</a></li><li><a href="../about/">About</a></li><li><a href="../follow/">Follow</a></li></ul></nav>
-    <div class="tools">
-      <button class="ib" id="theme" type="button" aria-label="Switch between light and dark" title="Light / dark">
-        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-      <button class="ib menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16"/></svg></button>
-    </div>
+
+<header class="site-head"><div class="wrap bar">
+  <div class="brand"><a class="wordmark vt-name" href="../">Ravikant Gupta</a><span class="head-tag">Markets in daylight.</span></div>
+  <nav aria-label="Main"><ul><li><a href="../data-diary/">Data Diary</a></li><li><a href="../lab/" aria-current="page">Lab</a></li><li><a href="../notes/">Notes</a></li><li><a href="../shelf/">Shelf</a></li><li><a href="../about/">About</a></li></ul></nav>
+  <div class="head-tools">
+    <button class="theme-btn" id="theme" type="button">Light</button>
+    <details class="menu"><summary>Menu</summary><ul><li><a href="../">Home</a></li><li><a href="../data-diary/">Data Diary</a></li><li><a href="../lab/" aria-current="page">Lab</a></li><li><a href="../notes/">Notes</a></li><li><a href="../shelf/">Shelf</a></li><li><a href="../about/">About</a></li></ul></details>
   </div>
-  <nav class="drawer" id="drawer" aria-label="Mobile"><ul><li><a href="../">Home</a></li><li><a href="../lab/" aria-current="page">Lab</a></li><li><a href="../data-diary/">Data Diary</a></li><li><a href="../tools/">Tools</a></li><li><a href="../shelf/">Shelf</a></li><li><a href="../about/">About</a></li><li><a href="../follow/">Follow</a></li></ul></nav>
 </div></header>
 <main id="main">
-<div class="page-head"><div class="wrap"><span class="label">The lab</span><h1>Concept, <em>then</em> <span class="hl">test</span></h1><p class="lede">An idea from the books on my shelf, written as a precise rule, then tested on my own data with every cost included. The result goes up whether the idea holds or not.</p></div></div>
-<section class="blk tight"><div class="wrap">
-  <div class="entry-grid">
-    <div class="stack"><article class="page holes lab-card reveal"><span class="stamp v">Next up</span><h3><a href="01-trend-following-pullback/">Lab #01: The trend-following pullback</a></h3><p>Trade only in the direction of the trend, and only after price has come back to a fair level instead of chasing it.</p><p class="small muted">Topic: Trend &amp; setups · Source: Alexander Elder's "value zone", <em>The New Trading for a Living</em></p></article></div>
-    <aside class="page reveal" aria-labelledby="parts-h"><span class="label">What a complete rule needs</span>
-      <h2 id="parts-h" class="h3">Five parts, or it isn't a system</h2><ol class="parts"><li><span><b>Market &amp; timeframe</b><span>What I trade, and on which chart. Decided once.</span></span></li><li><span><b>Setup</b><span>The condition that makes a trade possible at all.</span></span></li><li><span><b>Entry trigger</b><span>The exact event that says "now".</span></span></li><li><span><b>Stop &amp; exit</b><span>Where I'm wrong, and how I get out when I'm right.</span></span></li><li><span><b>Position size</b><span>How much, worked out from the stop, never from hope.</span></span></li></ol>
-      <p class="seedha">miss one, and the market fills the gap with your emotions</p></aside>
-  </div>
-  <div class="index page reveal"><span class="label">The queue · ideas from the books on my shelf</span>
-    <table><thead><tr><th scope="col">No.</th><th scope="col">Idea &amp; where it comes from</th><th scope="col">Topic</th><th scope="col">Status</th></tr></thead><tbody><tr><td>#01</td><td><a href="01-trend-following-pullback/">The trend-following pullback</a><span class="src">Alexander Elder's "value zone", <em>The New Trading for a Living</em></span></td><td>Trend &amp; setups</td><td><span class="stamp v">Next up</span></td></tr><tr><td>#02</td><td>The support bounce<span class="src">Edwards &amp; Magee, <em>Technical Analysis of Stock Trends</em></span></td><td>Price structure</td><td><span class="stamp m">Queued</span></td></tr><tr><td>#03</td><td>Breakouts on above-average volume<span class="src">William O'Neil, <em>How to Make Money in Stocks</em>, and Mark Minervini</span></td><td>Volume</td><td><span class="stamp m">Queued</span></td></tr><tr><td>#04</td><td>What the 2% rule does to a losing streak<span class="src">Alexander Elder; Van K. Tharp on position sizing</span></td><td>Risk</td><td><span class="stamp m">Queued</span></td></tr><tr><td>#05</td><td>Renko trend on NIFTY futures<span class="src">Prashant Shah, <em>Profitable Trading with Renko Charts</em></span></td><td>Charts</td><td><span class="stamp m">Queued</span></td></tr></tbody></table>
-  </div>
-  <div class="prose narrow reveal"><h2 id="how-every-test-is-run">How every test is run</h2>
-<ol><li><strong>The rule is written before the test.</strong> Every condition is precise enough for a computer to follow.</li><li><strong>The data is split.</strong> The rule is built on the first 70% of the data, then run unchanged on the last 30%, which it has never seen.</li><li><strong>Every cost is charged.</strong> Brokerage, STT, exchange charges, GST and slippage.</li><li><strong>Small samples are called small.</strong> Fewer than 100 trades means the result is weak, and the entry says so.</li><li><strong>The drawdown sits next to the result.</strong> Never below it, never left out.</li><li><strong>No re-tuning after the test.</strong> If the rule fails on the data it has never seen, it failed, and it goes up as a failure.</li></ol>
-<blockquote class="seedha"><p>Seedha baat: a test tells you whether an idea held up in the past. It promises nothing about the future.</p></blockquote></div>
-</div></section>
-</main>
-<footer class="site"><div class="wrap">
-  <div class="foot-grid">
-    <div><div class="foot-sig" aria-hidden="true"><span>Ravikant Gupta</span></div><p class="muted" style="margin:10px 0 0">The working trader's view. Rules first.</p></div>
-    <nav aria-label="Footer"><ul><li><a href="../">Home</a></li><li><a href="../lab/">Lab</a></li><li><a href="../data-diary/">Data Diary</a></li><li><a href="../tools/">Tools</a></li><li><a href="../shelf/">Shelf</a></li><li><a href="../about/">About</a></li><li><a href="../about/#how">How I work</a></li><li><a href="../follow/">Follow</a></li><li><a href="../disclaimer/">Disclaimer</a></li></ul></nav>
-    <div>
-      <p class="disc">Education and personal analysis only. Not investment advice.</p>
-      <p class="muted small">Nothing here is a tip, a call or a recommendation to buy or sell anything. <a href="../disclaimer/">Read the full disclaimer</a>.</p>
+<div class="wrap">
+  <header class="intro">
+    <div><p class="eyebrow">Lab</p><h1>Concept, then test</h1></div>
+    <p class="what"><b>Trading ideas from books, from other traders and my own</b>, adapted to the market, written as precise rules and tested on data with every cost included. The result goes up whether the idea holds or not.</p>
+  </header>
+  <section class="bt-sec" aria-labelledby="bt-h"><h2 id="bt-h">What a backtest is, and what it isn't</h2><ol class="bt-grid"><li><div class="bt-art"><svg viewBox="0 0 280 150" role="img" aria-label="Diagram: a written rule runs over past prices; each trade it would have taken is marked, with costs taken off."><rect x="10" y="8" width="96" height="30" rx="4" class="bt-card"/><text x="20" y="28" class="bt-t">IF … THEN …</text><path d="M108 23 h40" class="bt-arrow"/><path d="M144 18 l6 5 l-6 5" class="bt-arrow"/><text x="160" y="28" class="bt-s">past data</text><path d="M10 112 C 40 100, 55 70, 80 78 S 120 40, 150 52 S 200 88, 225 60 S 260 30, 270 36" class="bt-line"/><circle cx="80" cy="78" r="4.5" class="bt-dot"/><line x1="80" x2="80" y1="85" y2="93" class="bt-cost"/><circle cx="150" cy="52" r="4.5" class="bt-dot"/><line x1="150" x2="150" y1="59" y2="67" class="bt-cost"/><circle cx="225" cy="60" r="4.5" class="bt-dot"/><line x1="225" x2="225" y1="67" y2="75" class="bt-cost"/><text x="10" y="142" class="bt-s">● a trade   ┃ its costs</text></svg></div><b>What it is</b><p>A backtest runs a written rule over past market data, as if it had been traded then, with every cost charged.</p></li><li><div class="bt-art"><svg viewBox="0 0 280 150" role="img" aria-label="Diagram: how often the rule worked, how much it made after costs, and how deep and how long its worst losing stretch was."><circle cx="14" cy="30" r="4.5" class="bt-dot"/><circle cx="28" cy="30" r="4.5" class="bt-dot"/><circle cx="42" cy="30" r="4.5" class="bt-hollow"/><circle cx="56" cy="30" r="4.5" class="bt-dot"/><circle cx="70" cy="30" r="4.5" class="bt-hollow"/><circle cx="14" cy="44" r="4.5" class="bt-dot"/><circle cx="28" cy="44" r="4.5" class="bt-dot"/><circle cx="42" cy="44" r="4.5" class="bt-hollow"/><circle cx="56" cy="44" r="4.5" class="bt-dot"/><circle cx="70" cy="44" r="4.5" class="bt-dot"/><circle cx="14" cy="58" r="4.5" class="bt-hollow"/><circle cx="28" cy="58" r="4.5" class="bt-hollow"/><circle cx="42" cy="58" r="4.5" class="bt-dot"/><circle cx="56" cy="58" r="4.5" class="bt-hollow"/><circle cx="70" cy="58" r="4.5" class="bt-hollow"/><text x="10" y="112" class="bt-s">how often</text><path d="M104 70 L120 60 L134 64 L150 46 L166 52 L180 34" class="bt-line"/><line x1="104" x2="184" y1="80" y2="80" class="bt-base"/><text x="104" y="112" class="bt-s">after costs</text><line x1="196" x2="270" y1="30" y2="30" class="bt-base"/><path d="M196 30 L212 30 L222 50 L234 64 L246 58 L258 36 L270 30 Z" class="bt-dd"/><path d="M196 30 L212 30 L222 50 L234 64 L246 58 L258 36 L270 30" class="bt-ddline"/><path d="M212 76 h46" class="bt-arrow"/><text x="196" y="112" class="bt-s">how deep,</text><text x="196" y="128" class="bt-s">how long</text></svg></div><b>What it can tell you</b><p>How often the rule would have worked, how much it made after costs, and how deep and how long its worst losing stretch was.</p></li><li><div class="bt-art"><svg viewBox="0 0 280 150" role="img" aria-label="Diagram: the past is known; the future fans out into many paths. A rule fitted too closely to the past can look perfect and then fail."><path d="M10 96 C 30 80, 46 100, 64 84 S 96 60, 118 72 S 140 50, 150 56 C 170 40, 190 22, 214 10" class="bt-fit"/><path d="M10 96 C 30 80, 46 100, 64 84 S 96 60, 118 72 S 140 50, 150 56" class="bt-line"/><line x1="150" x2="150" y1="8" y2="118" class="bt-now"/><path d="M150 56 Q 200 44.0, 270 16" class="bt-fan"/><path d="M150 56 Q 200 50.6, 270 38" class="bt-fan"/><path d="M150 56 Q 200 57.8, 270 62" class="bt-fan"/><path d="M150 56 Q 200 65.0, 270 86" class="bt-fan"/><path d="M150 56 Q 200 72.8, 270 112" class="bt-fan"/><text x="10" y="138" class="bt-s">the past</text><text x="160" y="138" class="bt-s">the future: unknown</text><text x="96" y="22" class="bt-s acc">too perfect →</text></svg></div><b>What it can't tell you</b><p>The future. Markets change, and a rule tuned too closely to the past (overfitting) can look perfect and then fail.</p></li><li><div class="bt-art"><svg viewBox="0 0 280 150" role="img" aria-label="Diagram: the rule is fixed first, built on 70% of the data and judged on the 30% it has never seen."><rect x="10" y="20" width="182" height="22" rx="3" class="bt-build"/><rect x="196" y="20" width="74" height="22" rx="3" class="bt-unseen"/><text x="18" y="35" class="bt-t on">70% build</text><text x="204" y="35" class="bt-t on2">30% judge</text><path d="M14 66 l5 5 l9 -11" class="bt-tick"/><text x="36" y="72" class="bt-s">rule fixed first</text><path d="M14 92 l5 5 l9 -11" class="bt-tick"/><text x="36" y="98" class="bt-s">every cost charged</text><path d="M150 66 l5 5 l9 -11" class="bt-tick"/><text x="172" y="72" class="bt-s">drawdown beside</text><path d="M150 92 l5 5 l9 -11" class="bt-tick"/><text x="172" y="98" class="bt-s">published</text><text x="172" y="114" class="bt-s">either way</text></svg></div><b>How I guard against that</b><p>The rule is fixed before the test. It's built on the first 70% of the data and judged on the last 30% it has never seen. Every cost is charged, the drawdown sits beside the result, and the result is published whether the idea works or not.</p></li></ol><p class="bt-note">The Lab publishes whole trading systems as well as single ideas. Either way you see the rule, the test and the result.</p></section>
+  <ol class="pipeline" aria-label="Where every idea stands"><li class="stage"><b>4</b><span>Queued</span></li><li class="stage on"><b>1</b><span>Next up</span></li><li class="stage empty"><b>0</b><span>Testing</span></li><li class="stage empty"><b>0</b><span>Published</span></li></ol>
+  <div class="board"><section class="col col-next" aria-label="Next up"><ul><li class="card featured panel"><p class="status-row"><span class="status next">Next up</span></p><p class="no">Lab 01</p><h3><a href="01-trend-following-pullback/">The trend-following pullback</a></h3><p class="idea">Trade only in the direction of the trend, and only after price has come back to a fair level instead of chasing it.</p><p class="src">Alexander Elder's "value zone", <em>The New Trading for a Living</em></p></li></ul></section></div>
+  <section class="queue" aria-labelledby="q-h"><h2 id="q-h">In the queue</h2><p class="k">Each idea gets the same treatment, in this order.</p><ol class="qrows"><li><span class="qn">Lab 02</span><div class="qt"><b>The support bounce</b><span>Buy near a level where price has turned up before, with the stop just below it.</span></div><span class="qs">Edwards &amp; Magee, <em>Technical Analysis of Stock Trends</em></span></li><li><span class="qn">Lab 03</span><div class="qt"><b>Breakouts on above-average volume</b><span>Do breakouts that come with heavy volume hold better than quiet ones?</span></div><span class="qs">William O'Neil, <em>How to Make Money in Stocks</em>, and Mark Minervini</span></li><li><span class="qn">Lab 04</span><div class="qt"><b>What the 2% rule does to a losing streak</b><span>The same trades, sized at 1%, 2% and 5% risk. How deep do the drawdowns get?</span></div><span class="qs">Alexander Elder; Van K. Tharp on position sizing</span></li><li><span class="qn">Lab 05</span><div class="qt"><b>Renko trend on NIFTY futures</b><span>Does removing time and small noise from the chart make trends easier to follow?</span></div><span class="qs">Prashant Shah, <em>Profitable Trading with Renko Charts</em></span></li></ol></section>
+  <section class="anatomy-sec" aria-labelledby="p-h">
+    <div class="viz-text"><h2 id="p-h">Five parts, or it isn't a system</h2><p class="say">Miss one, and your emotions fill in for it.</p><p>Every Lab idea is written with all five before it is tested. The examples come from Lab 01's rule.</p></div>
+    <ol class="anatomy"><li><span class="pn">1</span><b>Market and timeframe</b><span class="pd">What I trade, and on which chart. Decided once.</span><span class="px"><i>In Lab 01</i>Daily bars, futures</span></li><li><span class="pn">2</span><b>Setup</b><span class="pd">The condition that makes a trade possible at all.</span><span class="px"><i>In Lab 01</i>Daily higher highs and higher lows</span></li><li><span class="pn">3</span><b>Entry trigger</b><span class="pd">The exact event that says "now".</span><span class="px"><i>In Lab 01</i>Pullback to the 20-period EMA, a bullish close on above-average volume; enter at the next open</span></li><li><span class="pn">4</span><b>Stop and exit</b><span class="pd">Where I'm wrong, and how I get out when I'm right.</span><span class="px"><i>In Lab 01</i>Stop below the recent swing low</span></li><li><span class="pn">5</span><b>Position size</b><span class="pd">How much, worked out from the stop, never from hope.</span><span class="px"><i>In Lab 01</i>From the stop, so a loss costs a small, fixed share of capital</span></li></ol>
+  </section>
+  <section class="howrun-sec" aria-labelledby="r-h">
+    <div class="viz-text"><h2 id="r-h">How every test is run</h2><p class="say">The same rules for every idea, whoever it came from.</p><p>A test tells you whether an idea held up in the past. It promises nothing about the future.</p></div>
+    <div class="howrun-vis">
+      <div class="hr-split"><p class="hk">Data</p><svg viewBox="0 0 640 120" role="img" aria-label="The data is split in time: the rule is built on the first 70% and then run unchanged on the last 30%, which it has never seen.">
+  <rect x="0" y="30" width="448" height="34" rx="4" class="build"/><rect x="452" y="30" width="188" height="34" rx="4" class="unseen"/>
+  <text x="12" y="52" class="lb on-build">First 70%: the rule is built here</text><text x="464" y="52" class="lb">Last 30%: never seen</text>
+  <text x="0" y="18" class="lb-sub">2018</text><text x="640" y="18" text-anchor="end" class="lb-sub">2026</text>
+  <text x="0" y="96" class="lb-sub">The rule is fixed before the test. No re-tuning after it.</text></svg></div>
+      <div class="hr-costs"><p class="hk">Costs</p><ul class="chips"><li>Brokerage</li><li>STT</li><li>Exchange charges</li><li>GST</li><li>Slippage</li></ul></div>
+      <ol class="hr-tiles"><li><span class="hk">Before</span><b>Rule fixed before the test</b><span>Written precisely enough for a computer to follow. No re-tuning after.</span></li><li><span class="hk">Sample</span><b>100 trades at least</b><span>Fewer, and the result is called weak.</span></li><li><span class="hk">Result</span><b>Drawdown beside the result</b><span>Never below it, never left out.</span></li><li><span class="hk">After</span><b>Published whether it works or not</b><span>A failed idea goes up as a failure.</span></li></ol>
     </div>
+  </section>
+</div>
+<div class="wrap"><section class="band" id="subscribe" aria-labelledby="sub-h">
+  <div><h2 id="sub-h">Daylight on Markets</h2><p>One email a week: the newest Data Diary entry, Lab results as they come in, and what I'm reading. Free.</p></div>
+  <div class="cta"><p class="nl-soon">Opens with the first issue.</p></div>
+</section></div>
+</main>
+<footer class="site-foot full"><div class="wrap">
+  <div class="foot-cols">
+    <div class="foot-brand"><a class="wordmark" href="../">Ravikant Gupta</a>
+      <p class="foot-tag">Markets in daylight.</p>
+      <p class="foot-role">Trader · Market analyst</p></div>
+    <nav aria-label="Site"><p class="k">Site</p><ul><li><a href="../data-diary/">Data Diary</a></li><li><a href="../lab/">Lab</a></li><li><a href="../notes/">Notes</a></li><li><a href="../shelf/">Shelf</a></li><li><a href="../about/">About</a></li></ul></nav>
+    <nav aria-label="Platforms"><p class="k">Follow</p><ul class="platforms"><li><a href="https://x.com/ravikant_market" rel="me noopener"><svg class="pf-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4L4 20" stroke-width="2.2"/></svg><span>X (@ravikant_market)</span></a></li><li><a href="https://www.youtube.com/@marketswithravikant" rel="me noopener"><svg class="pf-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg><span>YouTube: Markets with Ravikant</span></a></li><li><a href="https://www.instagram.com/marketswithravikant/" rel="me noopener"><svg class="pf-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li><li><a href="https://www.facebook.com/profile.php?id=61597117628464" rel="me noopener"><svg class="pf-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 21v-7.5h2.8l.4-3.2h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V4a20 20 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.1H8.3v3.2h2.8V21" /></svg><span>Facebook</span></a></li></ul></nav>
+    <nav aria-label="More"><p class="k">More</p><ul><li><a href="#subscribe">Subscribe</a></li><li><a href="../disclaimer/">Disclaimer and privacy</a></li></ul></nav>
   </div>
-  <div class="legal"><span>© 2026 Ravikant Gupta</span><span>Charts marked "concept sketch" explain an idea and use no market data</span></div>
+  <div class="foot-legal legal"><p>Education and personal analysis only. Not investment advice.</p><p>Disclosure: Everything on this site is for education and reflects my personal analysis. Nothing here is a recommendation to buy, sell or hold any security, derivative or crypto asset. Backtests and historical data describe the past and don't guarantee future results. Trading, especially in futures, options and crypto, carries a substantial risk of loss. I may hold positions in instruments I write about. Please consult a SEBI-registered adviser before making investment decisions.</p></div>
+  <p class="copy">© 2026 Ravikant Gupta</p>
 </div></footer>
-<script src="../assets/site.js?v=fc3e55da" defer></script>
+<script src="../assets/site.js?v=84f5ad91" defer></script>
 </body>
 </html>
