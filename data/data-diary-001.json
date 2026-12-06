@@ -3,7 +3,7 @@
   "question": "How often does NIFTY's opening gap fill by the close?",
   "generated": "2026-10-23",
   "data": {
-    "source": "Ravikant Gupta's own 1-minute NIFTY futures dataset (monthly contracts, one file per expiry)",
+    "source": "Ravikant Gupta's own NIFTY futures dataset (monthly contracts, one file per expiry)",
     "instrument": "NIFTY near-month monthly futures, used as a stand-in for the index (no spot data in the dataset)",
     "first_session": "2018-08-03",
     "last_session": "2026-08-25",
@@ -12,7 +12,7 @@
   },
   "definitions": {
     "previous_close": "Last traded price of the same futures contract in the previous market session.",
-    "open": "Open of the 09:15 one-minute bar.",
+    "open": "First trade at 09:15.",
     "gap_pct": "(open - previous close) / previous close x 100.",
     "filled": "Gap up: any bar's low reaches the previous close that day. Gap down: any bar's high reaches it.",
     "session": "09:15-15:29 bars. Bars after 15:29 are ignored (see sensitivity). Special sessions keep their own hours.",
@@ -283,7 +283,7 @@
       "filled_by_09_30_pct": 55.5,
       "filled_by_10_15_pct": 72.9,
       "filled_after_14_00_pct": 5.7,
-      "note": "Shares of FILLED gaps. Times are the start of the 1-minute bar in which the fill happened.",
+      "note": "Shares of FILLED gaps. Times are when the fill first happened, to the minute.",
       "median_fill_time_under_0.25pct": "09:15",
       "median_fill_time_1pct_or_more": "11:17"
     }
