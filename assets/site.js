@@ -1,67 +1,35 @@
-/* Shared behaviour for every page: theme switch, menu, reading progress, gentle reveals, topic filters. */
+/* Every page: the light/dark button. The home page also gets the cursor glow; entries get the word-by-word headline.
+   Everything here is an enhancement: the pages read fully without it. */
 (function () {
-  window.__siteReady = true;
   var root = document.documentElement;
-  var hasIO = 'IntersectionObserver' in window;
-
-  // Light / dark switch, remembered on this device only.
-  var themeBtn = document.getElementById('theme');
-  function isDark() {
-    var t = root.getAttribute('data-theme');
-    return t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches);
-  }
-  if (themeBtn) themeBtn.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-  });
-
-  // Mobile menu.
-  var menu = document.getElementById('menu'), drawer = document.getElementById('drawer');
-  function closeMenu() { drawer.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-label', 'Open menu'); }
-  if (menu && drawer) {
-    menu.addEventListener('click', function () {
-      var open = drawer.classList.toggle('open');
-      menu.setAttribute('aria-expanded', String(open));
-      menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  var btn = document.getElementById('theme');
+  if (btn) {
+    var label = function () { btn.textContent = root.getAttribute('data-theme') === 'light' ? 'Dark' : 'Light'; };
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('rg-theme', next); } catch (e) {}
+      label();
     });
-    drawer.addEventListener('click', function (e) { if (e.target.tagName === 'A') closeMenu(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) { closeMenu(); menu.focus(); } });
+    label();
   }
+  var menu = document.querySelector('.menu');
+  if (menu) document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.removeAttribute('open'); });
 
-  // Reading progress line.
-  var bar = document.getElementById('progress'), ticking = false;
-  if (bar) addEventListener('scroll', function () {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      ticking = false;
-      var h = document.documentElement.scrollHeight - innerHeight;
-      bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
-    });
-  }, { passive: true });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  // Reveal sections, highlighter sweeps, the signature and chart bars as they scroll into view.
-  var targets = document.querySelectorAll('.reveal, .sig, .bars[data-anim]');
-  if (root.classList.contains('js') && hasIO) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    targets.forEach(function (t) { io.observe(t); });
-  } else {
-    targets.forEach(function (t) { t.classList.add('in'); });
+  var h = document.querySelector('.kinetic');
+  if (h) {
+    h.innerHTML = h.textContent.split(' ').map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + w + '</span>'; }).join(' ');
+    h.classList.add('kin');
   }
-
-  // Topic filter chips (Writing page).
-  document.querySelectorAll('[data-filter]').forEach(function (group) {
-    var selector = group.getAttribute('data-filter'), chips = group.querySelectorAll('.chip');
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === chip)); });
-        document.querySelectorAll(selector).forEach(function (n) {
-          n.hidden = !(chip.dataset.f === 'all' || n.dataset.t === chip.dataset.f);
-        });
-      });
-    });
-  });
+  var glow = document.getElementById('glow');
+  if (glow && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var x = 0, y = 0, queued = false;
+    addEventListener('pointermove', function (e) {
+      x = e.clientX; y = e.clientY; glow.classList.add('on');
+      if (!queued) { queued = true; requestAnimationFrame(function () { glow.style.transform = 'translate(' + x + 'px,' + y + 'px)'; queued = false; }); }
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { glow.classList.remove('on'); });
+  }
 })();

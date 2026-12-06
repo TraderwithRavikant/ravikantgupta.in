@@ -1,0 +1,118 @@
+/* ravikantgupta.in redesign · design tokens and shared components 
+   Peacock palette. Dark is the default; light is opt-in via data-theme="light".
+   No red, yellow or amber anywhere. */
+
+/* Fonts are served from this site (static/fonts), never from Google. Latin subset, variable weight. */
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:400 600;font-display:swap;src:url(../fonts/newsreader-var-latin.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(../fonts/ibm-plex-sans-var-latin.woff2) format("woff2")}
+@font-face{font-family:"Allison";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/allison-latin.woff2) format("woff2")}
+
+:root,.theme-dark{
+  /* Dark (default) — values approved 7 Dec 2026 */
+  --paper:#0D1117;      /* page background (the approved "ink") */
+  --surface:#161B22;    /* raised panels, chart cards */
+  --track:#232A33;      /* bar tracks, input wells */
+  --rule:#30363D;       /* thin rules, borders */
+  --grid:#5B6573;       /* gridlines (approved "muted") */
+  --bar:#6E7887;        /* neutral bars: same hue, lifted to pass 3:1 on panels */
+  --text:#E6EDF3;       /* body text */
+  --muted:#9AA4B0;      /* secondary text (same hue as --grid, lifted to pass 4.5:1) */
+  --accent:#14B8A6;     /* one thing per screen: key bar, main button */
+  --on-accent:#04201C;  /* text on the accent */
+  --up:#2DD4BF;         /* rises */
+  --down:#8B93D6;       /* falls (never red) */
+  --focus:#2DD4BF;
+  color-scheme:dark;
+
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --script:"Allison","Segoe Script",cursive;
+
+  /* Type scale, ratio about 1.25, seven steps: 13 · 17 · 21 · 26 · 33 · 41 · 52 px.
+     Every font size on the site is one of these. On phones the body drops to 16px and the display steps move down one. */
+  --t-xs:.8125rem; --t-body:1.0625rem; --t-lg:1.3125rem; --t-xl:1.625rem; --t-2xl:2.0625rem; --t-3xl:2.5625rem; --t-4xl:3.25rem;
+  /* older names, kept so every stylesheet reads the same scale */
+  --t-sm:var(--t-xs); --t-h3:var(--t-xl); --t-h2:var(--t-3xl); --t-h1:var(--t-4xl);
+  /* Spacing: 4-point steps */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px; --s9:112px;
+  --radius:6px;
+  --measure:68ch;
+}
+:root[data-theme="light"],.theme-light{
+  /* Light — same hues, darkened or lightened until every text pair passes 4.5:1 */
+  --paper:#F6F8FA;
+  --surface:#FFFFFF;
+  --track:#E7EBEF;
+  --rule:#D5DBE1;
+  --grid:#9AA4B0;
+  --bar:#7D8793;
+  --text:#0D1117;
+  --muted:#525C68;
+  --accent:#0F766E;
+  --on-accent:#FFFFFF;
+  --up:#0F766E;
+  --down:#4F58B0;
+  --focus:#0F766E;
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);font:400 var(--t-body)/1.6 var(--sans);
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.15;margin:0;text-wrap:balance}
+h1,h2{line-height:1.1;letter-spacing:-.018em}
+h1{font-size:var(--t-4xl)}
+h2{font-size:var(--t-3xl)}
+h3{font-size:var(--t-xl)}
+p{margin:0}
+a{color:var(--text);text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2.5px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
+.muted{color:var(--muted)}
+.small{font-size:var(--t-xs)}
+/* fluid: wide on big screens (centred at 1520px), with a gutter that grows with the screen */
+.wrap{max-width:1520px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+
+/* wordmark: cursive name, thin accent stroke */
+.wordmark{display:inline-block;font:400 2.6rem/.9 var(--script);color:var(--text);text-decoration:none;white-space:nowrap;padding-bottom:6px;
+  background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 1.5px no-repeat}
+.wordmark:hover{text-decoration:none}
+.monogram{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:9px;background:var(--surface);
+  border:1px solid var(--rule);font:400 1.9rem/1 var(--script);color:var(--accent);padding-top:4px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s5);border-radius:var(--radius);
+  font:600 var(--t-body)/1 var(--sans);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color .15s ease-out,border-color .15s ease-out}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-secondary{background:transparent;color:var(--text);border-color:var(--rule)}
+@media (hover:hover){.btn-primary:hover{background:color-mix(in srgb,var(--accent) 88%,var(--text))}.btn-secondary:hover{border-color:var(--muted)}}
+.placeholder-tag{display:inline-block;font:600 var(--t-xs)/1.4 var(--sans);color:var(--muted);border:1px dashed var(--grid);border-radius:4px;padding:1px 6px;vertical-align:middle}
+
+/* site header */
+.site-head{border-bottom:1px solid var(--rule)}
+.site-head .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);min-height:76px}
+.site-head nav ul{list-style:none;display:flex;gap:var(--s5);margin:0;padding:0}
+.site-head nav a{text-decoration:none;color:var(--muted);font-weight:400;font-size:var(--t-body)}
+.site-head nav a:hover,.site-head nav a[aria-current]{color:var(--text)}
+.theme-btn{appearance:none;background:none;border:1px solid var(--rule);color:var(--muted);border-radius:var(--radius);height:36px;padding:0 var(--s3);font:400 var(--t-xs) var(--sans);cursor:pointer}
+@media (max-width:820px){.site-head nav{display:none}}
+
+/* chart house style: thin gridlines, direct labels, key bar in accent, the rest neutral, source under every chart */
+.chart{margin:0}
+.chart .q{font:500 var(--t-lg)/1.3 var(--serif);margin:0 0 var(--s1)}
+.chart .finding{color:var(--muted);margin:0 0 var(--s5)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.chart figcaption{font-size:var(--t-xs);color:var(--muted);margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--rule)}
+.draw .bar-fill{transform-box:fill-box;transform-origin:0 50%;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.draw .bar-fill:nth-of-type(2){animation-delay:.08s}
+@keyframes grow{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.draw .bar-fill{animation:none}}
+
+/* rules between sections, not boxes */
+.section{padding:var(--s8) 0;border-top:1px solid var(--rule)}
+.kicker{font:600 var(--t-xs)/1.4 var(--sans);color:var(--accent);margin:0 0 var(--s3)}
+.reading{max-width:var(--measure)}
+.site-foot{border-top:1px solid var(--rule);padding:var(--s7) 0 var(--s8);color:var(--muted);font-size:var(--t-xs)}
+.site-foot a{color:var(--muted)}

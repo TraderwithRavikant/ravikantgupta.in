@@ -1,0 +1,76 @@
+/* Entry cover: one image-like header per post, drawn by code from that post's own data.
+   The same block, screenshotted at 1200×630 in the dark theme, is the share image.
+   Everything is sized in container units, so it scales as one picture from phone to share card. */
+.cover{container-type:inline-size;margin:0 0 var(--s6)}
+.cover-in{position:relative;aspect-ratio:1200/630;overflow:hidden;border-radius:14px;border:1px solid var(--rule);
+  background:
+    radial-gradient(ellipse 60% 90% at 88% 105%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),
+    linear-gradient(180deg,color-mix(in srgb,var(--surface) 92%,var(--text)) 0,var(--surface) 55%);
+  box-shadow:inset 0 1px 0 var(--panel-top,transparent),0 1px 2px var(--lift-1,transparent),0 22px 44px -26px var(--lift-1,transparent);
+  color:var(--text);font-family:var(--sans)}
+/* faint baseline grid, like chart paper */
+.cover-in::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:repeating-linear-gradient(0deg,transparent 0 calc(5.25cqw - 1px),color-mix(in srgb,var(--rule) 70%,transparent) calc(5.25cqw - 1px) 5.25cqw)}
+/* the entry number, very large and very faint: the one thing that changes shape from cover to cover besides the visual */
+.cover-num{position:absolute;right:-1.2cqw;top:-6.5cqw;font:500 30cqw/1 var(--serif);letter-spacing:-.04em;color:transparent;
+  -webkit-text-stroke:.12cqw color-mix(in srgb,var(--accent) 30%,transparent);pointer-events:none;user-select:none}
+.cover-grid{position:absolute;inset:5.2cqw 5.4cqw 4.6cqw;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:4.5cqw}
+.cover-brand{grid-column:1/-1;display:flex;align-items:center;gap:1.6cqw}
+.cover-mono{display:inline-grid;place-items:center;width:5.4cqw;height:5.4cqw;border-radius:1.1cqw;background:var(--paper);border:.09cqw solid var(--rule);
+  font:400 4.2cqw/1 var(--script);color:var(--accent);padding-top:.5cqw;box-sizing:border-box}
+.cover-series{font:600 1.75cqw/1 var(--sans);letter-spacing:.02em;color:var(--accent)}
+.cover-series span{color:var(--muted);font-weight:500}
+.cover-text{align-self:center}
+.cover-title{font:500 4.5cqw/1.08 var(--serif);letter-spacing:-.015em;margin:0;text-wrap:balance}
+.cover-dek{font:400 2.15cqw/1.35 var(--serif);color:var(--muted);margin:1.8cqw 0 0;text-wrap:balance}
+.cover-viz{align-self:center;margin:0}
+.cover-viz svg{display:block;width:100%;height:auto;overflow:visible}
+.cover-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;border-top:.09cqw solid var(--rule);padding-top:1.4cqw}
+.cover-word{font:400 3.6cqw/.9 var(--script);color:var(--text)}
+.cover-src{font:400 1.25cqw/1.3 var(--sans);color:var(--muted);text-align:right}
+
+/* visual pieces (all drawn from the entry's numbers) */
+.cover-viz .cv-lb{font:500 15px var(--sans);fill:var(--text)}
+.cover-viz .cv-v{font:500 15px var(--sans);fill:var(--muted);font-variant-numeric:tabular-nums}
+.cover-viz .cv-v.key,.cover-viz .cv-lb.key{fill:var(--text);font-weight:700}
+.cover-viz .cv-big{font:500 44px var(--serif);fill:var(--accent);font-variant-numeric:tabular-nums}
+.cover-viz .cv-trk{fill:var(--track)}
+.cover-viz .cv-bar{fill:var(--bar)}
+.cover-viz .cv-bar.key{fill:var(--accent)}
+.cover-viz .cv-note{font:400 13px var(--sans);fill:var(--muted)}
+.cover-viz .cv-ring-trk{fill:none;stroke:var(--track);stroke-width:30}
+.cover-viz .cv-ring-val{fill:none;stroke:var(--accent);stroke-width:30}
+.cover-viz .cv-big.xl{font-size:64px}
+.cover-viz .cv-qmark{font:500 120px/1 var(--serif);fill:var(--accent)}
+.cover-viz .cv-qrule{stroke:var(--accent);stroke-width:3}
+.cover-viz .cv-quote{font:400 31px var(--serif);fill:var(--text)}
+.cover-link{display:block;text-decoration:none;color:inherit;border-radius:14px}
+@media (hover:hover){.cover-link:hover .cover-in{border-color:var(--muted)}}
+.cover-viz .cv-grid{stroke:var(--rule);stroke-width:1}
+.cover-viz .cv-path{fill:none;stroke:var(--text);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.cover-viz .cv-avg{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 6}
+.cover-viz .cv-ring{fill:color-mix(in srgb,var(--accent) 14%,transparent);stroke:var(--accent);stroke-width:2.5}
+.cover-viz .cv-dot{fill:var(--accent)}
+.cover-viz .cv-stop{stroke:var(--down);stroke-width:2;stroke-dasharray:4 5}
+.cover-viz .cv-tag{font:600 14px var(--sans);fill:var(--accent)}
+.cover-viz .cv-tag.m{fill:var(--muted);font-weight:500}
+
+.share-only .cover{margin:0}
+.share-only .cover-in{border:0;border-radius:0}
+
+/* phones: the cover is re-laid as a tall card (brand, headline, visual, signature) instead of a shrunken landscape picture */
+@container (max-width:620px){
+  .cover-in{aspect-ratio:auto}
+  .cover-grid{position:relative;inset:auto;padding:7cqw 6cqw 6cqw;grid-template-columns:1fr;grid-template-rows:auto;row-gap:5cqw}
+  .cover-mono{width:11cqw;height:11cqw;font-size:8.6cqw;border-radius:2.4cqw}
+  .cover-brand{gap:3.4cqw}
+  .cover-series{font-size:4.2cqw}
+  .cover-title{font-size:8.4cqw}
+  .cover-dek{font-size:4.6cqw;margin-top:3cqw}
+  .cover-viz{max-width:92%}
+  .cover-word{font-size:8cqw}
+  .cover-src{font-size:3cqw;max-width:55%}
+  .cover-foot{padding-top:3cqw;gap:4cqw}
+  .cover-num{font-size:62cqw;top:-10cqw;right:-4cqw}
+}
+.entry-head .cover{max-width:1280px}
